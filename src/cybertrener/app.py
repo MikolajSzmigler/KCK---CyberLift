@@ -7,8 +7,8 @@ Technique assessment, voice control and the session summary are planned for late
 from __future__ import annotations
 
 import argparse
-from dataclasses import replace
 import time
+from dataclasses import replace
 
 import cv2
 import numpy as np
