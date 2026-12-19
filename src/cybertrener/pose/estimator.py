@@ -1,7 +1,6 @@
 """Pose estimators: turn a BGR image into a :class:`PoseFrame`.
 
-MediaPipe only supplies the observations (landmarks). All assessment logic lives
-in :mod:`cybertrener.utils`, :mod:`cybertrener.analysis` and :mod:`cybertrener.exercises`.
+MediaPipe only supplies the observations (landmarks); the analysis of the movement is ours.
 """
 
 from __future__ import annotations

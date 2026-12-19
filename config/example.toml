@@ -1,0 +1,16 @@
+# Wzór konfiguracji. Skopiuj do config/local.toml (wczytuje się sam, ignorowany przez git).
+
+[cameras]
+stale_after_s = 0.7   # po tylu sekundach bez nowej klatki widok uznajemy za utracony
+reconnect_s = 2.0
+
+[cameras.front]
+source = 0            # indeks kamery, URL strumienia z telefonu albo plik wideo
+rotate = 0            # 0 / 90 / 180 / 270
+mirror = false
+
+[cameras.side]
+source = 1
+
+[pose]
+model_complexity = 1  # 0 = najszybszy, 2 = najdokładniejszy

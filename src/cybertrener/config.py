@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 import tomllib
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -32,8 +32,6 @@ class CamerasConfig:
     side: CameraConfig = CameraConfig(source=1)
     #: A view with no new frame for this long is treated as lost.
     stale_after_s: float = 0.7
-    #: Largest tolerated capture-time difference between the two views.
-    max_skew_s: float = 0.25
     reconnect_s: float = 2.0
 
 
@@ -45,48 +43,9 @@ class PoseConfig:
 
 
 @dataclass(frozen=True)
-class VoiceConfig:
-    listen: bool = True
-    speak: bool = True
-    language: str = "pl-PL"
-    #: sounddevice input device (index or name); ``None`` = system default.
-    input_device: int | str | None = None
-    #: TTS voice name; ``None`` = first voice matching ``language``.
-    tts_voice: str | None = None
-    tts_rate_wpm: int = 185
-    #: Silence that ends an utterance.
-    pause_s: float = 0.6
-    max_phrase_s: float = 4.0
-    #: Timeout of the online speech recognition request.
-    request_timeout_s: float = 5.0
-
-
-@dataclass(frozen=True)
-class SessionConfig:
-    exercise: str = "deadlift"
-    #: Observation must be missing this long before the session is paused.
-    pause_grace_s: float = 1.0
-    #: Observation must be back this long before the session resumes.
-    resume_after_s: float = 1.0
-    #: The same spoken correction is not repeated more often than this.
-    cue_repeat_s: float = 6.0
-    unknown_command_cooldown_s: float = 8.0
-
-
-@dataclass(frozen=True)
-class StorageConfig:
-    database: str = "data/cybertrener.sqlite3"
-
-
-@dataclass(frozen=True)
 class AppConfig:
     cameras: CamerasConfig = CamerasConfig()
     pose: PoseConfig = PoseConfig()
-    voice: VoiceConfig = VoiceConfig()
-    session: SessionConfig = SessionConfig()
-    storage: StorageConfig = StorageConfig()
-    #: Raw overrides for the thresholds of the selected exercise (``[exercise]`` table).
-    exercise: Mapping[str, Any] = field(default_factory=dict)
 
 
 def build_dataclass(cls: type[T], data: Mapping[str, Any], *, path: str = "") -> T:
@@ -106,8 +65,7 @@ def build_dataclass(cls: type[T], data: Mapping[str, Any], *, path: str = "") ->
         if dataclasses.is_dataclass(default):
             if not isinstance(value, Mapping):
                 raise ConfigError(f"[{path}{name}] musi być tabelą")
-            # Missing keys keep the defaults of *this* instance (an exercise may differ from
-            # the class defaults), not the class defaults.
+            # Missing keys keep the defaults of this instance.
             merged = {**dataclasses.asdict(default), **value}
             kwargs[name] = build_dataclass(type(default), merged, path=f"{path}{name}.")
         else:

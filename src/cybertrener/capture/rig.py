@@ -66,11 +66,3 @@ class StereoRig:
     def close(self) -> None:
         for tracker in self._trackers.values():
             tracker.close()
-
-
-def capture_skew(snapshots: Mapping[View, ViewSnapshot]) -> float | None:
-    """Capture-time difference between the newest frames of both views, in seconds."""
-    front, side = snapshots[View.FRONT].frame, snapshots[View.SIDE].frame
-    if front is None or side is None:
-        return None
-    return abs(front.timestamp - side.timestamp)
