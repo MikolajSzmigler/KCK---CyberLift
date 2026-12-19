@@ -7,7 +7,7 @@ name = "cybertrener"
 version = "0.1.0"
 description = "Asystent martwego ciągu z dwóch kamer (KCK)"
 requires-python = ">=3.11,<3.13"
-dependencies = ["mediapipe==0.10.14", "numpy>=1.26", "opencv-contrib-python>=4.9"]
+dependencies = ["mediapipe>=0.10.14,<0.10.22", "numpy>=1.26", "opencv-contrib-python>=4.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
