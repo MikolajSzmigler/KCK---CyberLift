@@ -73,7 +73,7 @@ def build_dataclass(cls: type[T], data: Mapping[str, Any], *, path: str = "") ->
     return cls(**kwargs)
 
 
-#: Picked up automatically (relative to the working directory) when no ``-c`` file is given.
+#: Picked up automatically (relative to the working directory) when no explicit file is given.
 DEFAULT_LOCAL_CONFIG = Path("config/local.toml")
 
 
